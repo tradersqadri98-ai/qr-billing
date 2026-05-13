@@ -116,45 +116,45 @@ export default function App() {
 
       {/* BACKGROUND GLOWS */}
 
-      <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-500/20 blur-3xl rounded-full"></div>
+      <div className="absolute top-0 left-0 w-72 md:w-96 h-72 md:h-96 bg-cyan-500/20 blur-3xl rounded-full"></div>
 
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-purple-500/20 blur-3xl rounded-full"></div>
+      <div className="absolute top-1/2 right-0 w-72 md:w-96 h-72 md:h-96 bg-purple-500/20 blur-3xl rounded-full"></div>
 
-      <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-pink-500/20 blur-3xl rounded-full"></div>
+      <div className="absolute bottom-0 left-1/3 w-72 md:w-96 h-72 md:h-96 bg-pink-500/20 blur-3xl rounded-full"></div>
 
       {/* MAIN */}
 
-      <div className="relative z-10 max-w-7xl mx-auto p-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-6 md:p-6">
 
-        <div className="bg-white/10 backdrop-blur-2xl border border-white/10 rounded-[40px] p-8 shadow-2xl">
+        <div className="bg-white/10 backdrop-blur-2xl border border-white/10 rounded-[28px] md:rounded-[40px] p-4 md:p-8 shadow-2xl">
 
           {/* HEADER */}
 
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
 
-            <div>
+            <div className="text-center md:text-left">
 
-              <h1 className="text-6xl font-black bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+              <h1 className="text-3xl md:text-6xl font-black bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
                 Qadri Smart Billing Portal
               </h1>
 
-              <p className="text-gray-300 mt-4 text-lg">
-                Qadri traders QR Ordering & Smart Billing System
+              <p className="text-gray-300 mt-3 text-sm md:text-lg">
+                Qadri Traders QR Ordering & Smart Billing System
               </p>
 
             </div>
 
-            <div className="bg-green-500/20 border border-green-500/30 px-6 py-4 rounded-3xl">
+            <div className="bg-green-500/20 border border-green-500/30 px-5 py-3 md:px-6 md:py-4 rounded-3xl">
 
-              <p className="text-green-300 text-sm">
+              <p className="text-green-300 text-xs md:text-sm">
                 SYSTEM STATUS
               </p>
 
-              <div className="flex items-center gap-2 mt-2">
+              <div className="flex items-center justify-center gap-2 mt-2">
 
-                <Sparkles className="text-green-400" size={20} />
+                <Sparkles className="text-green-400" size={18} />
 
-                <p className="font-bold text-green-400">
+                <p className="font-bold text-green-400 text-sm md:text-base">
                   ONLINE
                 </p>
 
@@ -164,54 +164,47 @@ export default function App() {
 
           </div>
 
-{/* CUSTOMER DETAILS */}
+          {/* CUSTOMER DETAILS */}
 
-<div className="grid md:grid-cols-2 gap-6 mb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-10">
 
-  {/* CUSTOMER NAME */}
+            <input
+              type="text"
+              placeholder="Customer Name"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              className="bg-slate-900/80 text-white border border-cyan-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5 outline-none text-base md:text-lg"
+            />
 
-  <input
-    type="text"
-    placeholder="Customer Name"
-    value={customerName}
-    onChange={(e) => setCustomerName(e.target.value)}
-    className="bg-slate-900/80 text-white border border-cyan-400/20 rounded-3xl p-5 outline-none text-lg"
-  />
+            <input
+              type="text"
+              placeholder="Mobile Number"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              className="bg-slate-900/80 text-white border border-blue-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5 outline-none text-base md:text-lg"
+            />
 
-  {/* MOBILE */}
+            <input
+              type="text"
+              placeholder="Place of Supply"
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
+              className="bg-slate-900/80 text-white border border-purple-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5 outline-none text-base md:text-lg"
+            />
 
-  <input
-    type="text"
-    placeholder="Mobile Number"
-    value={mobile}
-    onChange={(e) => setMobile(e.target.value)}
-    className="bg-slate-900/80 text-white border border-blue-400/20 rounded-3xl p-5 outline-none text-lg"
-  />
+            <input
+              type="text"
+              placeholder="Vehicle Number"
+              value={vehicleNumber}
+              onChange={(e) => setVehicleNumber(e.target.value)}
+              className="bg-slate-900/80 text-white border border-pink-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5 outline-none text-base md:text-lg"
+            />
 
-  {/* PLACE OF SUPPLY */}
+          </div>
 
-  <input
-    type="text"
-    placeholder="Place of Supply"
-    value={destination}
-    onChange={(e) => setDestination(e.target.value)}
-    className="bg-slate-900/80 text-white border border-purple-400/20 rounded-3xl p-5 outline-none text-lg"
-  />
-
-  {/* VEHICLE NUMBER */}
-
-  <input
-    type="text"
-    placeholder="Vehicle Number"
-    value={vehicleNumber}
-    onChange={(e) => setVehicleNumber(e.target.value)}
-    className="bg-slate-900/80 text-white border border-pink-400/20 rounded-3xl p-5 outline-none text-lg"
-  />
-
-</div>
           {/* PRODUCT SECTION */}
 
-          <div className="grid md:grid-cols-4 gap-5 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5 mb-8">
 
             <select
               value={selectedCategory}
@@ -220,7 +213,7 @@ export default function App() {
                 setSelectedBrand("");
                 setSelectedSize("");
               }}
-              className="bg-slate-900 text-white border border-cyan-400/20 rounded-3xl p-5"
+              className="bg-slate-900 text-white border border-cyan-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5"
             >
 
               <option value="">Category</option>
@@ -242,7 +235,7 @@ export default function App() {
                 setSelectedBrand(e.target.value);
                 setSelectedSize("");
               }}
-              className="bg-slate-900 text-white border border-cyan-400/20 rounded-3xl p-5"
+              className="bg-slate-900 text-white border border-cyan-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5"
             >
 
               <option value="">Brand</option>
@@ -261,7 +254,7 @@ export default function App() {
             <select
               value={selectedSize}
               onChange={(e) => setSelectedSize(e.target.value)}
-              className="bg-slate-900 text-white border border-cyan-400/20 rounded-3xl p-5"
+              className="bg-slate-900 text-white border border-cyan-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5"
             >
 
               <option value="">Size / Type</option>
@@ -282,7 +275,7 @@ export default function App() {
               min="1"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              className="bg-slate-900 text-white border border-cyan-400/20 rounded-3xl p-5"
+              className="bg-slate-900 text-white border border-cyan-400/20 rounded-2xl md:rounded-3xl p-4 md:p-5"
             />
 
           </div>
@@ -291,10 +284,10 @@ export default function App() {
 
           <button
             onClick={addToCart}
-            className="w-full py-5 rounded-3xl text-2xl font-black bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 flex justify-center items-center gap-3 shadow-[0_0_50px_rgba(59,130,246,0.4)]"
+            className="w-full py-4 md:py-5 rounded-2xl md:rounded-3xl text-lg md:text-2xl font-black bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 flex justify-center items-center gap-3 shadow-[0_0_50px_rgba(59,130,246,0.4)]"
           >
 
-            <ShoppingCart size={28} />
+            <ShoppingCart size={24} />
 
             Add Product
 
@@ -302,21 +295,21 @@ export default function App() {
 
           {/* CART */}
 
-          <div className="mt-10 bg-white/5 border border-white/10 rounded-[40px] p-8">
+          <div className="mt-10 bg-white/5 border border-white/10 rounded-[28px] md:rounded-[40px] p-4 md:p-8">
 
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">
 
               <div className="flex items-center gap-3">
 
-                <PackageCheck size={30} />
+                <PackageCheck size={28} />
 
-                <h2 className="text-3xl font-black">
+                <h2 className="text-xl md:text-3xl font-black">
                   Order Cart
                 </h2>
 
               </div>
 
-              <div className="bg-cyan-500/20 px-5 py-2 rounded-2xl">
+              <div className="bg-cyan-500/20 px-4 py-2 rounded-2xl text-sm md:text-base">
                 {cart.length} Items
               </div>
 
@@ -324,7 +317,7 @@ export default function App() {
 
             {cart.length === 0 ? (
 
-              <div className="text-center py-20 text-gray-400 text-xl">
+              <div className="text-center py-16 md:py-20 text-gray-400 text-lg md:text-xl">
                 🚀 No products added yet
               </div>
 
@@ -336,33 +329,33 @@ export default function App() {
 
                   <div
                     key={index}
-                    className="bg-white/10 border border-white/10 rounded-3xl p-6 flex justify-between items-center"
+                    className="bg-white/10 border border-white/10 rounded-3xl p-4 md:p-6 flex flex-col md:flex-row justify-between md:items-center gap-4"
                   >
 
                     <div>
 
-                      <h3 className="text-2xl font-bold">
+                      <h3 className="text-xl md:text-2xl font-bold">
                         {item.category}
                       </h3>
 
-                      <p className="text-gray-300 mt-2">
+                      <p className="text-gray-300 mt-2 text-sm md:text-base">
                         {item.brand} • {item.size}
                       </p>
 
                     </div>
 
-                    <div className="flex items-center gap-5">
+                    <div className="flex items-center justify-between md:justify-normal gap-5">
 
-                      <div className="text-xl font-bold">
+                      <div className="text-lg md:text-xl font-bold">
                         Qty: {item.quantity}
                       </div>
 
                       <button
                         onClick={() => removeItem(index)}
-                        className="bg-gradient-to-r from-red-500 to-pink-500 px-5 py-3 rounded-2xl"
+                        className="bg-gradient-to-r from-red-500 to-pink-500 px-4 py-3 md:px-5 md:py-3 rounded-2xl"
                       >
 
-                        <Trash2 />
+                        <Trash2 size={20} />
 
                       </button>
 
@@ -382,7 +375,7 @@ export default function App() {
 
           <button
             onClick={submitOrder}
-            className="mt-10 w-full py-6 rounded-3xl text-3xl font-black bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600"
+            className="mt-10 w-full py-5 md:py-6 rounded-2xl md:rounded-3xl text-xl md:text-3xl font-black bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600"
           >
 
             Submit Order
@@ -393,7 +386,7 @@ export default function App() {
 
           {submitted && (
 
-            <div className="mt-8 bg-green-500/20 border border-green-500/30 text-green-300 rounded-3xl p-6 text-center text-2xl font-black">
+            <div className="mt-8 bg-green-500/20 border border-green-500/30 text-green-300 rounded-2xl md:rounded-3xl p-5 md:p-6 text-center text-lg md:text-2xl font-black">
 
               ✅ Order Submitted Successfully
 
